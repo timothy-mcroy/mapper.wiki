@@ -147,3 +147,4 @@ output.add_nodes_to_levelsets()
 #Generate a simplical complex from the nodes in the data structure.
 output.complex_from_nodes(cover=cover, simple=True)
 ```
+You may redraw the graph with the new node added. 
