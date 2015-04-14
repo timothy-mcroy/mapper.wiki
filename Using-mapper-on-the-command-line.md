@@ -118,6 +118,6 @@ Now we can work with it
 ```python
 minsizes=[]
 output.draw_2D(minsizes=minsizes)
-plt.savefig('mapper_output.pdf
+plt.savefig('mapper_output.pdf)
 ```
 
