@@ -78,3 +78,4 @@ We now have the mapper data structure.  In order to use some of the cooler featu
 cutoff = mapper.cutoff.first_gap(gap=0.1)
 output.cutoff(cutoff,f,cover=cover)
 ```
+[Click here](https://github.com/timothy-mcroy/mapper/wiki/Working-with-the-Mapper-Data-Structure) to see the usage of the mapper data structure.
