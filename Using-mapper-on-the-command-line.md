@@ -119,6 +119,7 @@ Now we can work with it
 minsizes=[]
 output.draw_2D(minsizes=minsizes)
 plt.savefig('mapper_output.pdf)
+plt.show() #Displays the output on the screen.
 ```
 ###Adjacency Matrix
 ```python
