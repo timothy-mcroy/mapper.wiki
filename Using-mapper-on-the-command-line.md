@@ -89,7 +89,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 import gzip
-filename = '/home/testvm/mapper/exampleshapes/camel-reference.csv.gz'
+filename = '/mnt/nfs/netapp2/students/{YourHawkIDHere}/mapper/exampleshapes/camel-reference.csv.gz/mapper/exampleshapes/camel-reference.csv.gz'
 with gzip.open(filename, 'r') as inputfile:
     inputdata = np.loadtxt(inputfile, delimiter=',', dtype=np.float)
 
