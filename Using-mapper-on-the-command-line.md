@@ -120,4 +120,30 @@ minsizes=[]
 output.draw_2D(minsizes=minsizes)
 plt.savefig('mapper_output.pdf)
 ```
+###Adjacency Matrix
+```python
+output.adjacency_matrix(weighted=True)
+```
+###Add a node to a graph
+To add a node, you must determine the level, points in the PCD, and an attribute.  In this example, we have the fifth level, a random selection of 500 points in the PCD, and we have chosen the most intense color (.9999 is red by default.)
+```python
+#Arbitrary choice of level
+level = (5,)
 
+#Randomly select points in the point cloud
+import random
+points = np.array( [ 
+             random.randint(0,len(inputdata)-1) for i in range(500) ])
+
+#Choosing a deep red so it's easier to spot in our graph
+attribute = .999
+
+#Add the node to the data structure
+output.add_node(level, points, attribute)
+
+#Inform the data structure that you added some number of nodes.
+output.add_nodes_to_levelsets()
+
+#Generate a simplical complex from the nodes in the data structure.
+output.complex_from_nodes(cover=cover, simple=True)
+```
