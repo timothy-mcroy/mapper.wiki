@@ -28,3 +28,7 @@ Tested on Ubuntu 14.10
 `rm fastcluster-1.1.13.tar.gz`
 
 `rm -r fastcluster-1.1.13/`
+
+
+
+Please note that in Fedora, the yum packages do not have all of the necessary wx_backends included
