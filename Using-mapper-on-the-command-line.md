@@ -59,7 +59,7 @@ The [covering](http://danifold.net/mapper/cover.html) of the data can be loaded 
 ```python
 cover = mapper.cover.cube_cover_primitive(intervals = 15, overlap = 50.0)
 ```
-The clustering algoritm can be loaded in.  We use single_linkage here.
+The clustering algoritm can be loaded in.  We use single linkage here.
 
 ```python
 cluster = mapper.single_linkage()
