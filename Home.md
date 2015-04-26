@@ -3,6 +3,8 @@
 Originally written by Daniel Müllner and Aravindakshan Babu, the goal of this repository is to provide a platform for updates and new features. The original version is located at http://danifold.net/mapper/index.html
 
 ##Installation
+If you are on the University of Iowa CSG machines, [click here](https://github.com/timothy-mcroy/mapper/wiki/CSG-Machine-setup)
+
 Tested on Ubuntu 14.10
 
 `sudo apt-get install python-numpy python-scipy python-matplotlib python-wxtools  python-opengl graphviz libboost-all-dev git`
