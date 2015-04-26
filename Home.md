@@ -6,31 +6,31 @@ Originally written by Daniel Müllner and Aravindakshan Babu, the goal of this r
 If you are on the University of Iowa CSG machines, [click here](https://github.com/timothy-mcroy/mapper/wiki/CSG-Machine-setup)
 
 Tested on Ubuntu 14.10
+```
+sudo apt-get install python-numpy python-scipy python-matplotlib python-wxtools  python-opengl graphviz libboost-all-dev git
 
-`sudo apt-get install python-numpy python-scipy python-matplotlib python-wxtools  python-opengl graphviz libboost-all-dev git`
+git clone https://github.com/timothy-mcroy/mapper/
 
-`git clone https://github.com/timothy-mcroy/mapper/`
+cd mapper/cmappertools
 
-`cd mapper/cmappertools`
+python setup.py install --user
 
-`python setup.py install --user`
+cd ../..
 
-`cd ../..`
+wget https://pypi.python.org/packages/source/f/fastcluster/fastcluster-1.1.13.tar.gz
 
-`wget https://pypi.python.org/packages/source/f/fastcluster/fastcluster-1.1.13.tar.gz`
+tar -xf fastcluster-1.1.13.tar.gz
 
-`tar -xf fastcluster-1.1.13.tar.gz`
+cd fastcluster-1.1.13
 
-`cd fastcluster-1.1.13`
+python setup.py install --user
 
-`python setup.py install --user`
+cd ..
 
-`cd ..`
+rm fastcluster-1.1.13.tar.gz
 
-`rm fastcluster-1.1.13.tar.gz`
+rm -r fastcluster-1.1.13/
 
-`rm -r fastcluster-1.1.13/`
-
-
+```
 
 Please note that in Fedora, the yum packages do not have all of the necessary wx_backends included
