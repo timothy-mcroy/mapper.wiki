@@ -13,5 +13,5 @@ python setup.py install --user
 cd ..
 rm -f fastcluster-1.1.13.tar.gz
 rm -rf fastcluster-1.1.13/
-
+echo "done"
 ```
