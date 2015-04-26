@@ -2,28 +2,43 @@
 Here, we learn about some of the features of the mapper data structure.  The code so far should look like this:
 
 ```python
+
+#Import dependencies
 import mapper
 import numpy as np
 import matplotlib.pyplot as plt
 
-import gzip
+#Fullpath of the file name
 filename = '/mnt/nfs/netapp2/students/{YourHawkIDHere}/mapper/exampleshapes/camel-reference.csv.gz'
+
+#Load point cloud data into python
+import gzip
 with gzip.open(filename, 'r') as inputfile:
     inputdata = np.loadtxt(inputfile, delimiter=',', dtype=np.float)
 
+#
 metricpar = {'metric': 'euclidean'}
 f = mapper.filters.eccentricity(inputdata,
 	metricpar = metricpar,
 	exponent  = np.inf)
 
+#Create a cover function. 
+#Here, we call a function factory class.
 cover = mapper.cover.cube_cover_primitive(intervals=15, overlap=50.0)
+
+#Choose a clustering algorithm. 
 cluster = mapper.single_linkage()
+
+#Call the mapper algorithm
 output = mapper.mapper(inputdata, f,
     cover    =cover,
     cluster  =cluster,
     cutoff   =None,
     metricpar=metricpar)
+
+#Create a cutoff function.   Using a function factory here.
 cutoff = mapper.cutoff.first_gap(gap=0.1)
+#Use the cutoff function on the mapper output
 output.cutoff(cutoff, f, cover=cover)
 
 ```
@@ -34,17 +49,54 @@ Now we can work with it
 ###Generate a pdf of the mapper output
 
 ```python
+#List of simplex sizes that should be ignored.
 minsizes=[]
+#Draw output
 output.draw_2D(minsizes=minsizes)
+#Save the output
 plt.savefig('mapper_output.pdf)
-plt.show() #Displays the output on the screen.
+#Show the output on the screen
+plt.show() 
 ```
 ###Adjacency Matrix
 ```python
 output.adjacency_matrix(weighted=True)
 ```
+###Examining specific dimensions
+Perhaps you run mapper on a few different dimensions.  You could utilize the numpy modules advanced slicing syntax to grab select dimensions. 
+
+```python
+dimList = [0,2]  #First and third column
+inputdata = [:, dimList]  #Completely remove the 2nd column
+# Call the mapper algorithm
+output = mapper.mapper(inputdata, f,
+    cover    =cover,
+    cluster  =cluster,
+    cutoff   =None,
+    metricpar=metricpar)
+```
+Unfortunately, this does not offer much in the way of relating things to the original point cloud.  Instead, we can perform the slicing when we call mapper.  This passes a copy that is made on the fly.
+
+```python
+dimList = [0,2]  #First and third column
+output = mapper.mapper(inputdata[:, dimList], f,
+    cover    =cover,
+    cluster  =cluster,
+    cutoff   =None,
+    metricpar=metricpar)
+```
+`output` will keep track of the nodes, listed by `output.nodes`. These node objects keep track of the points that they represent in the point cloud. `output.nodes[0]` will refer to the first node (arbitrary pick) `output.nodes[0].points` will return a list of the indices of the first node in the data structure.
+
+```python
+# Select the indices of the first node in the list.  Completely arbitrary.
+ofinterest = output.nodes[0].points
+# Use pythons slicing to only examine those points. 
+isolated_pcd = inputdata[ofinterest] 
+```
+
+
 ###Add a node to a graph
-To add a node, you must determine the level, points in the PCD, and an attribute.  In this example, we have the fifth level, a random selection of 500 points in the PCD, and we have chosen the most intense color (.9999 is red by default.)
+It is possible to add a node arbitrarily. To add a node, you must determine the level, points in the PCD, and an attribute.  In this example, we have the fifth level, a random selection of 500 points in the PCD, and we have chosen the most intense color (.9999 is red by default.)
 ```python
 #Arbitrary choice of level
 level = (5,)
