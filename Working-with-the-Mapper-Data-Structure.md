@@ -16,7 +16,7 @@ import gzip
 with gzip.open(filename, 'r') as inputfile:
     inputdata = np.loadtxt(inputfile, delimiter=',', dtype=np.float)
 
-#
+#Metric and filter function
 metricpar = {'metric': 'euclidean'}
 f = mapper.filters.eccentricity(inputdata,
 	metricpar = metricpar,
@@ -91,10 +91,21 @@ output = mapper.mapper(inputdata[:, dimList], f,
 # Select the indices of the first node in the list.  Completely arbitrary.
 ofinterest = output.nodes[0].points
 # Use pythons slicing to only examine those points. 
-isolated_pcd = inputdata[ofinterest] 
+first_cluster = inputdata[ofinterest] 
 ```
-
-
+###Finding the most populous nodes
+```python
+# Create a list of the points.
+a = [node.points for node in output.nodes] 
+# Sort that list of points from highest to lowest
+a = sorted(a, key=lambda points: points.shape[0], reverse = True) 
+# Select the 4 most populous nodes
+ofinterest = a[:4]
+# Create a single numpy array of the points.
+ofinterest = np.concatenate(ofinterest)
+# Look at the rest of the data
+highest_clusters = inputdata[ofinterest]
+```
 ###Add a node to a graph
 It is possible to add a node arbitrarily. To add a node, you must determine the level, points in the PCD, and an attribute.  In this example, we have the fifth level, a random selection of 500 points in the PCD, and we have chosen the most intense color (.9999 is red by default.)
 ```python
