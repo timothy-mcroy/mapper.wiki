@@ -11,10 +11,9 @@ import mapper
 import numpy as np
 import matplotlib.pyplot as plt
 ```
-The next step is to import the point cloud data.  Python will  need the full path of where the data is.  On the CSG machines, this involves /mnt/nfs/netapp2/students/{YourHawkIDHere}/ as a prefix.  We will use the exampleshapes for this example, but show the code for loading .csv files as well, since it is a common form to see datasets.
+The next step is to import the point cloud data.  Python will  need the full path of where the data is.  On the CSG machines, this involves /mnt/nfs/netapp2/students/{YourHawkIDHere}/ as a prefix.  We will use the exampleshapes for this example.
 ```python
-#using the .csv.gz extesnion
-filename = '/mnt/nfs/netapp2/students/{YourHawkIDHere}/mapper/exampleshapes/camel-reference.csv.gz'
+filename = '/mnt/nfs/netapp2/students/{YourHawkIDHere}/chosen/path/to/mapper/exampleshapes/camel-reference.csv.gz'
 ```
 This function will extract point cloud data from a number of different extensions.
 ```python
