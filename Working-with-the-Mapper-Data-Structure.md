@@ -137,6 +137,7 @@ output = mapper.mapper(inputdata[:, dimList], f,
     metricpar=metricpar)
 ```
 `output` will keep track of the nodes, listed by `output.nodes`. These node objects keep track of the points that they represent in the point cloud. `output.nodes[0]` will refer to the first node (arbitrary pick) `output.nodes[0].points` will return a list of the indices of the first node in the data structure.
+Keep in mind that you can project to a single dimension, but `dimList` must be a list, even if it's a list of only one element.
 
 ```python
 # Select the indices of the first node in the list.  Completely arbitrary.
