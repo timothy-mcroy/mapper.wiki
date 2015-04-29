@@ -78,11 +78,6 @@ It can be called with
 ```python
 inputdata = retrieveData(filename)
 ```
-The numpy.loadtxt method has optional parameters that may be of interest.  For example, if you wanted to only load certain dimensions of the PCD, the usecols parameter works fairly nicely.  The following code will load the 1<sup>st</sup>, 2<sup>nd</sup>, and 4<sup>th</sup> columns of a data set that has a header row.
-```python
-inputdata = np.loadtxt(str(filename), delimiter = ',', dtype=np.float, usecols =[0,1,3], skiprows =1)
-```
-More information can be found on the [numpy documentation](http://docs.scipy.org/doc/numpy/reference/generated/numpy.loadtxt.html).
 
 After loading the PCD into python, we are ready to do parts that are mapper specific.  Mapper uses the pairwise distance algorithm implemented in scipy.spatial.distance.pdist , which takes the a metric as a parameter.  We create a dictionary which specifies the metric argument as such: 
 ```python
