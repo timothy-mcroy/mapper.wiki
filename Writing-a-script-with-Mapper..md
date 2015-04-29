@@ -78,7 +78,7 @@ It can be called with
 inputdata = retrieveData(filename)
 ```
 
-After loading the PCD into python, we are ready to do parts that are mapper specific.  Mapper uses the pairwise distance algorithm implemented in scipy.spatial.distance.pdist , which takes the a metric as a parameter.  We create a dictionary which specifies the metric argument as such: 
+After loading the PCD into python, we are ready to do parts that are mapper specific.  Mapper uses the pairwise distance algorithm implemented in scipy.spatial.distance.pdist , which takes a distance metric as a parameter.  We create a dictionary which specifies the metric argument as such: 
 ```python
 metricpar = {'metric': 'euclidean'}
 ```
