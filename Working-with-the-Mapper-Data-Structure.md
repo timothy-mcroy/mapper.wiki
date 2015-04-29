@@ -13,6 +13,7 @@ def retrievedata(File):
     '''Taken from the MapperGUI
     slightly modified to work outside of a class
     '''
+    import os
     se =os.path.splitext(File)
     ext = se[1]
     if ext == '.gz':
