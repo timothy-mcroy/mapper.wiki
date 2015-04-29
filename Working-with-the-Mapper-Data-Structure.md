@@ -31,11 +31,6 @@ def retrievedata(File):
         with open(File) as f:
             inputdata = np.array(pickle.load(f),
                                         dtype=np.float)
-              # TBD: Move this logic into the DistanceMatrix or
-              # PointCloud classes.
-              #
-              # TBD: Update the Script_Input function to conform
-              # with the below logic
         try:
               # We check to see if the .pkl file has the
               # optional labels
