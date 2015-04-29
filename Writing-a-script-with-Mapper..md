@@ -105,7 +105,7 @@ cluster = mapper.single_linkage()
 ```
 Finally, the mapper algorithm is called, since the parameters are ready. 
 ```python
-output = mapper_output( mapper.mapper(inputdata, f, 
+output = mapper.mapper(inputdata, f, 
 	cover     = cover,
 	cluster   = cluster,
 	cutoff    = None,
