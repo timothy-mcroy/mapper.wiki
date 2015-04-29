@@ -158,8 +158,9 @@ a = sorted(a, key=lambda points: points.shape[0], reverse = True)
 # Select the 4 most populous nodes
 ofinterest = a[:4]
 # Create a single numpy array of the points.
-ofinterest = np.concatenate(ofinterest)
-# Look at the rest of the data
+ofinterest = np.concatenate(ofinterest)a
+# Note that there can be duplicated points in this new numpy array
+# Examine the rest of the data
 highest_clusters = inputdata[ofinterest]
 ```
 ###Add a node to a graph
