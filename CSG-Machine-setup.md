@@ -19,4 +19,4 @@ echo "done"
 If this is your first time using mapper, try out the GUI with 
 ```python mapper/bin/MapperGUI.py```
 
-Otherwise, head over to [this introduction to using mapper in a program](https://github.com/timothy-mcroy/mapper/wiki/Using-mapper-on-the-command-line)
+Otherwise, head over to [this introduction to using mapper in a program](https://github.com/timothy-mcroy/mapper/wiki/Writing-a-script-with-Mapper.)
