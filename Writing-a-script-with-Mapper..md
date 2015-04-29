@@ -1,8 +1,8 @@
 
-Python mapper allows for a user to run the algorithm with a few preset functions.  If someone wanted to create a script that used the python mapper implementation, it may prove challenging to do that without extensive knowledge of the module.   Here, we will walk through the steps required to run the algorithm.  
-
+Python mapper allows for a user to run the algorithm with a few preset functions.  If someone wanted to create a script that used the python mapper implementation, it may prove challenging to do that without extensive knowledge of the module.   Here, we show how to implement the algorithm.  All of the code here is in python, so one will need to save these as a file to run it. 
 
 ### Dependencies
+A program will have a few external dependencies.  These can be written in the first few lines of a file.
 We need to import mapper (and everything associated with mapper). 
 We will need the numpy module to load our data.  
 We need matplotlib.pyplot to actually graph the data.
